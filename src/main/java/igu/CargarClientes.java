@@ -3,15 +3,16 @@ package igu;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.text.JTextComponent;
+
+import logic.Controlador;
+
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import java.awt.Font;
-import java.awt.FlowLayout;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 import java.awt.event.ActionListener;
@@ -120,9 +121,22 @@ public class CargarClientes extends JFrame {
 		btnLimpiar.setBounds(203, 302, 141, 68);
 		panel.add(btnLimpiar);
 		
+		Controlador control = new Controlador();
+		
+		
+		
 		JButton btnGuardar = new JButton("Guardar");
 		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+			
+			String nombreC = txtNombre.getText();
+			String apellidoC= txtApellido.getText();
+			String telefonoC = txtTelefono.getText();
+			String mailC = txtMail.getText();
+				
+			control.guardarcli(nombreC,apellidoC,telefonoC,mailC);	
+			
+			
 			}
 		});
 		btnGuardar.setBounds(503, 302, 141, 68);

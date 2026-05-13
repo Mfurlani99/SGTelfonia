@@ -1,9 +1,15 @@
 package logic;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+@Entity
 public class Servicio {
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 private int idServicio;
 private String nombre_ser;
-
 public Servicio() {
 	super();
 }

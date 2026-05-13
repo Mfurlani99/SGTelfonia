@@ -1,22 +1,16 @@
 package igu;
-
-import java.awt.Component;
-import java.awt.Container;
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
-import javax.swing.text.JTextComponent;
 import javax.swing.JLabel;
 import java.awt.Font;
-import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import igu.CargarClientes;
 
 public class CargaDatos extends JFrame {
-
+	CargarClientes pant = new CargarClientes();
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 
@@ -44,19 +38,33 @@ public class CargaDatos extends JFrame {
 		JButton btnNewButton = new JButton("CREAR CLIENTE");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				CargarClientes	pantalla = new CargarClientes();
-				pantalla.setVisible(true);
-				pantalla.setLocationRelativeTo(null);
+				
+				pant.setVisible(true);
+				pant.setLocationRelativeTo(null);
 			}
 		});
 		btnNewButton.setBounds(43, 33, 302, 40);
 		Formulario.add(btnNewButton);
 		
 		JButton btnCrearServicio = new JButton("CREAR SERVICIO");
+		btnCrearServicio.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				CargaServicio	pantalla = new CargaServicio();
+				pantalla.setVisible(true);
+				pantalla.setLocationRelativeTo(null);
+			}
+		});
 		btnCrearServicio.setBounds(43, 97, 302, 40);
 		Formulario.add(btnCrearServicio);
 		
 		JButton btnNewButton_1_1 = new JButton("CREAR TRABAJO");
+		btnNewButton_1_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				 CargaTrabajo pantalla = new CargaTrabajo();
+				pantalla.setVisible(true);
+				pantalla.setLocationRelativeTo(null);
+			}
+		});
 		btnNewButton_1_1.setBounds(43, 160, 302, 40);
 		Formulario.add(btnNewButton_1_1);
 		

@@ -1,17 +1,25 @@
 package logic;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Cliente {
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private int idCliente;
 	private String nombre;
 	private String apellido;
-	private int telefono;
+	private String telefono;
 	private String mail;
 	
 	public Cliente() {
 		super();
 	}
 
-	public Cliente(int idCliente, String nombre, String apellido, int telefono, String mail) {
+	public Cliente(int idCliente, String nombre, String apellido, String telefono, String mail) {
 		super();
 		this.idCliente = idCliente;
 		this.nombre = nombre;
@@ -44,11 +52,11 @@ public class Cliente {
 		this.apellido = apellido;
 	}
 
-	public int getTelefono() {
+	public String getTelefono() {
 		return telefono;
 	}
 
-	public void setTelefono(int telefono) {
+	public void setTelefono(String telefono) {
 		this.telefono = telefono;
 	}
 
