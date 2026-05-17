@@ -5,19 +5,18 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.TypedQuery;
 import logic.Cliente;
+import logic.JPAUtil;
 
 import java.util.List;
 
 public class ClientejpaController {
 
-    private EntityManagerFactory emf = null;
 
     public ClientejpaController() {
-        this.emf = Persistence.createEntityManagerFactory("telefoniaPU");
     }
 
     private EntityManager getEntityManager() {
-        return emf.createEntityManager();
+        return JPAUtil.getEntityManager();
     }
 
     // 🔹 CREATE
@@ -46,14 +45,33 @@ public class ClientejpaController {
 
     // 🔹 DELETE
     public void eliminar(int id) {
+
         EntityManager em = getEntityManager();
+
         try {
             em.getTransaction().begin();
+
+            // 🔍 1. Buscar la entidad en la base
             Cliente cliente = em.find(Cliente.class, id);
+
+            // ⚠️ 2. Verificar que exista
             if (cliente != null) {
+
+                // 🗑️ 3. Eliminar la entidad
                 em.remove(cliente);
             }
+
             em.getTransaction().commit();
+
+        } catch (Exception e) {
+
+            // 🔥 rollback si falla
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            throw e;
+
         } finally {
             em.close();
         }
@@ -73,24 +91,34 @@ public class ClientejpaController {
     public List<Cliente> listarClientes() {
         EntityManager em = getEntityManager();
         try {
-            TypedQuery<Cliente> query = em.createQuery("SELECT c FROM Cliente c", Cliente.class);
-            return query.getResultList();
+            // 🔹 JPQL simple: trae todos los clientes
+            TypedQuery<Cliente> query = em.createQuery(
+                "SELECT c FROM Cliente c",
+                Cliente.class
+            );
+
+            return query.getResultList(); // 👈 IMPORTANTE
+
         } finally {
             em.close();
         }
     }
 
     // 🔹 FIND BY NOMBRE (extra útil)
-    public List<Cliente> buscarPorNombre(String nombre) {
+    public List<Cliente> buscarPorNombre(String texto) {
         EntityManager em = getEntityManager();
         try {
-            TypedQuery<Cliente> query = em.createQuery(
-                "SELECT c FROM Cliente c WHERE c.nombre LIKE :nombre", Cliente.class
-            );
-            query.setParameter("nombre", "%" + nombre + "%");
+        	TypedQuery<Cliente> query = em.createQuery(
+        		    "SELECT c FROM Cliente c WHERE c.nombre LIKE :texto OR c.apellido LIKE :texto",
+        		    Cliente.class
+        		);
+               
+            query.setParameter("nombre", "%" + texto + "%");
             return query.getResultList();
         } finally {
             em.close();
         }
     }
+    
+    
 }

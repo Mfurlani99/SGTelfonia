@@ -5,18 +5,29 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import controller.ControladorPersistencia;
+import logic.Cliente;
+import logic.Servicio;
+
 import javax.swing.JLabel;
 import java.awt.Font;
+
+
 import javax.swing.SwingConstants;
-import javax.swing.JList;
 import javax.swing.JComboBox;
 import java.awt.TextField;
+import java.util.List;
+
 import javax.swing.JButton;
 
 public class CargaTrabajo extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private ControladorPersistencia controlador;
+	private JComboBox<Cliente> comboClientes;
+	private JComboBox<Servicio> comboServicio;
 
 	/**
 	 * Launch the application.
@@ -38,6 +49,7 @@ public class CargaTrabajo extends JFrame {
 	 * Create the frame.
 	 */
 	public CargaTrabajo() {
+		 controlador = new ControladorPersistencia();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 923, 574);
 		contentPane = new JPanel();
@@ -55,18 +67,19 @@ public class CargaTrabajo extends JFrame {
 		lblNewLabel_1.setBounds(10, 28, 57, 28);
 		panel.add(lblNewLabel_1);
 		
-		JComboBox comboBox = new JComboBox();
-		comboBox.setBounds(65, 28, 182, 27);
-		panel.add(comboBox);
+		comboClientes = new JComboBox<>();
+		comboClientes.setBounds(65, 28, 182, 27);
+		panel.add(comboClientes);
+		
 		
 		JLabel lblNewLabel_1_1 = new JLabel("Servicio");
 		lblNewLabel_1_1.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		lblNewLabel_1_1.setBounds(10, 82, 57, 28);
 		panel.add(lblNewLabel_1_1);
 		
-		JComboBox comboBox_1 = new JComboBox();
-		comboBox_1.setBounds(72, 85, 175, 27);
-		panel.add(comboBox_1);
+	    comboServicio = new JComboBox<>();
+		comboServicio.setBounds(72, 85, 175, 27);
+		panel.add(comboServicio);
 		
 		TextField textField = new TextField();
 		textField.setBounds(72, 136, 175, 28);
@@ -104,6 +117,29 @@ public class CargaTrabajo extends JFrame {
 		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 30));
 		lblNewLabel.setBounds(225, 35, 414, 47);
 		contentPane.add(lblNewLabel);
+		
+		cargarClientes();
+		cargarServicios();
+	}
 
+	private void cargarClientes() {
+
+	    List<Cliente> clientes = controlador.obtenerClientes();
+
+	    comboClientes.removeAllItems();
+
+	    for (Cliente c : clientes) {
+	        comboClientes.addItem(c);
+	    }
+	}
+	private void cargarServicios() {
+
+	    List<Servicio> servicio = controlador.obtenerServicios();
+
+	    comboServicio.removeAllItems();
+
+	    for (Servicio s : servicio) {
+	    	comboServicio.addItem(s);
+	    }
 	}
 }

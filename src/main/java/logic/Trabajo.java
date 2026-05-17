@@ -16,8 +16,8 @@ import jakarta.persistence.OneToOne;
 @Entity
 public class Trabajo {
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
-	private int idTrabajo ;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int idTrabajo;
 	@ManyToOne
 	private Cliente cliente ;
 	@ManyToMany

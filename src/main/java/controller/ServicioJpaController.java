@@ -4,20 +4,20 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.TypedQuery;
+import logic.Cliente;
+import logic.JPAUtil;
 import logic.Servicio;
 
 import java.util.List;
 
 public class ServicioJpaController {
 
-    private EntityManagerFactory emf = null;
 
     public ServicioJpaController() {
-        this.emf = Persistence.createEntityManagerFactory("telefoniaPU");
     }
 
     private EntityManager getEntityManager() {
-        return emf.createEntityManager();
+        return JPAUtil.getEntityManager();
     }
 
     // 🔹 CREATE
@@ -70,24 +70,32 @@ public class ServicioJpaController {
     }
 
     // 🔹 FIND ALL
-    public List<Servicio> listarServicios() {
+    public List<Servicio> listarServicio() {
         EntityManager em = getEntityManager();
         try {
-            TypedQuery<Servicio> query =
-                em.createQuery("SELECT s FROM Servicio s", Servicio.class);
-            return query.getResultList();
+            // 🔹 JPQL simple: trae todos los clientes
+            TypedQuery<Servicio> query = em.createQuery(
+                "SELECT c FROM Servicio s",
+                Servicio.class
+            );
+
+            return query.getResultList(); // 👈 IMPORTANTE
+
         } finally {
             em.close();
         }
     }
 
     // 🔹 BUSCAR POR NOMBRE
-    public List<Servicio> buscarPorNombre(String nombre) {
+    public List<Servicio> buscarPorNombre(String texto) {
         EntityManager em = getEntityManager();
         try {
-            TypedQuery<Servicio> query =
-                em.createQuery("SELECT s FROM Servicio s WHERE s.nombre LIKE :nombre", Servicio.class);
-            query.setParameter("nombre", "%" + nombre + "%");
+        	TypedQuery<Servicio> query = em.createQuery(
+        		   "SELECT s FROM Servicio s WHERE s.nombre LIKE :texto",
+        		    Servicio.class
+        		);
+               
+            query.setParameter("nombre", "%" + texto + "%");
             return query.getResultList();
         } finally {
             em.close();

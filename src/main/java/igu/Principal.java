@@ -42,14 +42,17 @@ public class Principal extends JFrame {
 			}
 		});
 		
-		JButton btnNewButton = new JButton("Ver Datos");
-		btnNewButton.setBounds(135, 83, 235, 31);
-		btnNewButton.addActionListener(new ActionListener() {
+		JButton btnVerDatos = new JButton("Ver Datos");
+		btnVerDatos.setBounds(135, 83, 235, 31);
+		btnVerDatos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				VerDatos pantallaV = new VerDatos();
+				pantallaV.setVisible(true);
+				pantallaV.setLocationRelativeTo(null);
 			}
 		});
 		panel_1.setLayout(null);
-		panel_1.add(btnNewButton);
+		panel_1.add(btnVerDatos);
 		panel_1.add(btnCargarDatos);
 		
 		JButton btnSalirX = new JButton("salir x");

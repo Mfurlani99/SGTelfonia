@@ -3,22 +3,20 @@ package controller;
 import jakarta.persistence.*;
 import logic.Trabajo;
 import logic.Cliente;
+import logic.JPAUtil;
 import logic.Servicio;
 
 import java.util.List;
 
 public class TrabajoJpaController {
 
-    private EntityManagerFactory emf = null;
 
     public TrabajoJpaController() {
-        this.emf = Persistence.createEntityManagerFactory("telefoniaPU");
     }
 
     private EntityManager getEntityManager() {
-        return emf.createEntityManager();
+        return JPAUtil.getEntityManager();
     }
-
     // 🔹 CREATE
     public void crear(Trabajo trabajo) {
         EntityManager em = getEntityManager();
